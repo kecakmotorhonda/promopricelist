@@ -15,9 +15,16 @@
   const segs = D.segments.filter(s => s.id === "umum" || (U.segDiscGross[s.id] || 0) > 0);
   let initSeg = segs[0];
   if (company) { const m = segs.find(s => s.id === company.segment); if (m) initSeg = m; }
-  let state = { variant: U.variants[0], segment: initSeg, dpPct: 0.10, tenor: D.credit.tenors[1] };
+  const COLORS = U.colors || [];
+  let state = { variant: U.variants[0], segment: initSeg, dpPct: 0.10, tenor: D.credit.tenors[1],
+                color: COLORS.length ? COLORS[0] : null };
 
-  const baseGrossFor = v => (v.discGross != null ? v.discGross : U.baseDiscGross);
+  // Program yang berakhir di tengah bulan: otomatis turun setelah tanggal discUntil
+  const discExpired = () => !!U.discUntil && (new Date() > new Date(U.discUntil + "T23:59:59"));
+  const baseGrossFor = v => {
+    if (v.discGross != null) return (discExpired() && v.discAfter != null) ? v.discAfter : v.discGross;
+    return (discExpired() && U.baseDiscAfter != null) ? U.baseDiscAfter : U.baseDiscGross;
+  };
   const baseNet = () => net(baseGrossFor(state.variant));
   const extraNet = () => net(U.segDiscGross[state.segment.id] || 0);
   const segmentApplies = () => extraNet() > 0 && extraNet() >= baseNet();
@@ -62,6 +69,22 @@
   h1{font-family:'Archivo',sans-serif;font-weight:900;font-style:italic;font-size:clamp(34px,10vw,50px);line-height:.95;text-transform:uppercase;margin:14px 0 4px;}
   h1 .thin{display:block;font-size:.42em;font-style:normal;font-weight:700;color:var(--grey);letter-spacing:.08em;}
   .countdown{font-size:13px;color:var(--amber);font-weight:600;margin-top:6px;}
+  .photo-wrap{margin:18px 0 0;background:#fff;border-radius:var(--radius);
+    position:relative;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.45);}
+  .photo-wrap::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 115%,rgba(228,0,43,.10),transparent 60%);pointer-events:none;z-index:2;}
+  .photo-wrap img{display:block;width:100%;height:210px;object-fit:contain;object-position:center;
+    padding:8px 10px;animation:fadeImg .32s ease;}
+  @keyframes fadeImg{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+  .color-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 9px;}
+  .color-head .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);}
+  .color-head .name{font-size:13px;font-weight:700;color:var(--paper);}
+  .colors{display:flex;flex-wrap:wrap;gap:10px;}
+  .sw{width:38px;height:38px;border-radius:50%;cursor:pointer;padding:0;position:relative;
+    border:2px solid rgba(255,255,255,.22);background-clip:padding-box;transition:transform .14s;}
+  .sw:active{transform:scale(.92);}
+  .sw.active{border-color:#fff;box-shadow:0 0 0 3px rgba(228,0,43,.75);}
+  .sw.dual{background-image:linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);}
   .variants{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;}
   .variant-btn{flex:1 1 30%;min-width:100px;padding:12px 4px;border-radius:12px;border:1.5px solid rgba(255,255,255,.12);background:var(--ink-2);color:var(--grey);font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
   .variant-btn.active{border-color:var(--red);color:#fff;background:linear-gradient(160deg,rgba(228,0,43,.22),rgba(228,0,43,.06));}
@@ -129,6 +152,11 @@
       <span class="month-tag">Promo ${D.monthLabel}</span>
       <h1><span class="thin">${brandWord}</span>${nameParts.join(" ")}</h1>
       <div class="countdown" id="countdown"></div>
+      <div class="photo-wrap" id="photoWrap" style="display:none"><img id="unitPhoto" alt=""></div>
+      <div id="colorSection" style="display:none">
+        <div class="color-head"><span class="lbl">Pilihan warna</span><span class="name" id="colorName"></span></div>
+        <div class="colors" id="colorRow"></div>
+      </div>
       <div class="variants" id="variants"></div>
       <div class="price-card">
         <div class="price-label">Harga OTR Bali setelah promo</div>
@@ -173,6 +201,43 @@
   </div></div>`;
 
   /* ---------- render ---------- */
+  const asset = f => f ? ("../" + f) : "";
+  function currentPhoto() {
+    if (state.color && state.color.img) return state.color.img;
+    if (U.photo) return U.photo;
+    const withImg = COLORS.find(c => c.img);
+    return withImg ? withImg.img : "";
+  }
+  function renderPhoto() {
+    const wrap = document.getElementById("photoWrap");
+    const img = document.getElementById("unitPhoto");
+    const src = currentPhoto();
+    if (!src) { wrap.style.display = "none"; return; }
+    wrap.style.display = "";
+    const full = asset(src);
+    if (img.getAttribute("src") !== full) {
+      img.setAttribute("src", full);
+      img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+    }
+    img.alt = U.name + (state.color ? " warna " + state.color.name : "");
+    img.onerror = () => { wrap.style.display = "none"; };
+  }
+  function renderColors() {
+    const sec = document.getElementById("colorSection");
+    if (!COLORS.length) { sec.style.display = "none"; return; }
+    sec.style.display = "";
+    const row = document.getElementById("colorRow"); row.innerHTML = "";
+    COLORS.forEach(c => {
+      const b = document.createElement("button");
+      b.className = "sw" + (state.color && state.color.name === c.name ? " active" : "") + (c.hex2 ? " dual" : "");
+      b.title = c.name; b.setAttribute("aria-label", c.name);
+      if (c.hex2) { b.style.setProperty("--c1", c.hex || "#888"); b.style.setProperty("--c2", c.hex2); }
+      else b.style.background = c.hex || "#888";
+      b.onclick = () => { state.color = c; renderAll(); track("color_" + c.name.toLowerCase().replace(/\s+/g, "-")); };
+      row.appendChild(b);
+    });
+    document.getElementById("colorName").textContent = state.color ? state.color.name : "";
+  }
   function renderVariants() {
     const el = document.getElementById("variants"); el.innerHTML = "";
     U.variants.forEach(v => {
@@ -217,7 +282,7 @@
         v: D.showSegmentAmounts ? "- " + rupiah(extraNet()) : "Spesial" });
     } else if (bg > 0) {
       rows.push({ t: "Diskon " + D.monthLabel.split(" ")[0] + " (semua pembeli)",
-        d: U.baseNote || ("Berlaku 1-" + endDay() + " " + D.monthLabel.split(" ")[0]), v: "- " + rupiah(net(bg)) });
+        d: (discExpired() && U.baseNoteAfter != null ? U.baseNoteAfter : U.baseNote) || ("Berlaku 1-" + endDay() + " " + D.monthLabel.split(" ")[0]), v: "- " + rupiah(net(bg)) });
       const ex = extraNet();
       if (ex > 0 && ex <= net(bg)) rows.push({ t: "Info: diskon " + state.segment.label,
         d: "Tidak digabung - kamu otomatis dapat yang terbesar (diskon umum)", v: rupiah(ex) });
@@ -260,6 +325,7 @@
     let msg = customMsg;
     if (!msg) {
       msg = "Halo " + D.dealer + ", saya tertarik " + U.name + " " + state.variant.label + " promo " + D.monthLabel + ".";
+      if (state.color) msg += "\nWarna: " + state.color.name + ".";
       if (company) msg += "\nSaya karyawan " + company.name + ".";
       else if (segmentApplies()) msg += "\nSaya termasuk: " + state.segment.label + ".";
       if (src.sales) msg += "\n(Sales: " + (sp ? sp.name : src.sales) + ")";
@@ -286,7 +352,7 @@
     else if (dl > 0) cd.textContent = "Buruan! Promo berakhir " + dl + " hari lagi";
     if (dl <= 0) document.getElementById("expiredOverlay").classList.add("show");
   }
-  function renderAll() { renderVariants(); renderPrice(); renderSegments(); renderPromos(); renderSim(); renderCTA(); }
+  function renderAll() { renderPhoto(); renderColors(); renderVariants(); renderPrice(); renderSegments(); renderPromos(); renderSim(); renderCTA(); }
 
   document.getElementById("dpRange").addEventListener("input", e => { state.dpPct = e.target.value / 100; renderAll(); });
   renderStatic(); renderAll(); track("scan");

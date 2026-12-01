@@ -5,10 +5,10 @@
 window.KECAK_DATA = {
   "dealer": "Kecak Motor",
   "waNumber": "6287855909295",
-  "lastUpdated": "2026-11-01",
-  "periodStart": "2026-11-01",
-  "periodEnd": "2026-11-30",
-  "monthLabel": "November 2026",
+  "lastUpdated": "2026-12-01",
+  "periodStart": "2026-12-01",
+  "periodEnd": "2026-12-31",
+  "monthLabel": "Desember 2026",
   "ppnRate": 0.11,
   "showSegmentAmounts": true,
   "salespeople": {
@@ -152,8 +152,8 @@ window.KECAK_DATA = {
           "discGross": 555000
         }
       ],
-      "baseDiscGross": 0,
-      "baseNote": "",
+      "baseDiscGross": 222000,
+      "baseNote": "Program Disc Beat Sporty",
       "creditOnly": false,
       "segDiscGross": {
         "hotel": 555000,
@@ -233,12 +233,7 @@ window.KECAK_DATA = {
       "baseDiscGross": 0,
       "baseNote": "",
       "creditOnly": false,
-      "segDiscGross": {
-        "hotel": 666000,
-        "villa": 666000,
-        "kmp": 666000,
-        "sppg": 666000
-      },
+      "segDiscGross": {},
       "gifts": [
         {
           "label": "Jaket #cari_aman",
@@ -383,13 +378,15 @@ window.KECAK_DATA = {
           "id": "nf0b",
           "label": "STD",
           "otr": 29000000,
-          "discGross": 666000
+          "discGross": 2164500,
+          "discAfter": 666000
         },
         {
           "id": "nf0c",
           "label": "STD (NF0C)",
           "otr": 29130000,
-          "discGross": 666000
+          "discGross": 1498500,
+          "discAfter": 0
         }
       ],
       "baseDiscGross": 0,
@@ -414,7 +411,8 @@ window.KECAK_DATA = {
           "stock": true,
           "desc": "Selama persediaan masih ada"
         }
-      ]
+      ],
+      "discUntil": "2026-12-12"
     },
     "vario-160": {
       "name": "Honda Vario 160",
@@ -451,16 +449,10 @@ window.KECAK_DATA = {
           "otr": 33040000
         }
       ],
-      "baseDiscGross": 1110000,
-      "baseNote": "Super Deals Vario 160",
+      "baseDiscGross": 555000,
+      "baseNote": "Program Disc Vario 160",
       "creditOnly": false,
-      "segDiscGross": {
-        "hotel": 1110000,
-        "villa": 1110000,
-        "kmp": 1110000,
-        "sppg": 1110000,
-        "tradein": 1110000
-      },
+      "segDiscGross": {},
       "gifts": [
         {
           "label": "Jaket #cari_aman",
@@ -493,12 +485,11 @@ window.KECAK_DATA = {
         {
           "id": "mz0b",
           "label": "ABS",
-          "otr": 33440000,
-          "discGross": 1110000
+          "otr": 33440000
         }
       ],
-      "baseDiscGross": 0,
-      "baseNote": "",
+      "baseDiscGross": 555000,
+      "baseNote": "Program Disc Vario 160",
       "creditOnly": false,
       "segDiscGross": {},
       "gifts": [
@@ -556,7 +547,7 @@ window.KECAK_DATA = {
           "otr": 36785000
         }
       ],
-      "baseDiscGross": 555000,
+      "baseDiscGross": 0,
       "baseNote": "",
       "creditOnly": false,
       "segDiscGross": {
@@ -992,8 +983,8 @@ window.KECAK_DATA = {
           "otr": 28378000
         }
       ],
-      "baseDiscGross": 4995000,
-      "baseNote": "",
+      "baseDiscGross": 7895000,
+      "baseNote": "Termasuk Run Out ICON e: Rp 2.900.000 - berlaku s.d. 12 Desember",
       "creditOnly": false,
       "segDiscGross": {},
       "gifts": [
@@ -1009,7 +1000,10 @@ window.KECAK_DATA = {
           "stock": true,
           "desc": "Selama persediaan masih ada"
         }
-      ]
+      ],
+      "discUntil": "2026-12-12",
+      "baseDiscAfter": 4995000,
+      "baseNoteAfter": ""
     },
     "cuv-e": {
       "name": "Honda CUV e:",
@@ -1026,7 +1020,7 @@ window.KECAK_DATA = {
           "otr": 60312000
         }
       ],
-      "baseDiscGross": 25419000,
+      "baseDiscGross": 26973000,
       "baseNote": "",
       "creditOnly": false,
       "segDiscGross": {},
@@ -1066,7 +1060,7 @@ window.KECAK_DATA = {
           "otr": 46853000
         }
       ],
-      "baseDiscGross": 22422000,
+      "baseDiscGross": 29637000,
       "baseNote": "",
       "creditOnly": false,
       "segDiscGross": {},

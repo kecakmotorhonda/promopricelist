@@ -65,6 +65,9 @@
     content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
     background:linear-gradient(var(--red), var(--red-deep));
   }
+  .u-thumb { width:84px; height:63px; flex:0 0 auto; border-radius:9px; object-fit:cover;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); }
+  .u-main { flex:1; min-width:0; }
   .u-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
   .u-name { font-weight:800; font-size:16px; line-height:1.2; }
   .u-variants { font-size:11px; color:var(--grey); margin-top:3px; }
@@ -133,7 +136,10 @@
     cat.appendChild(h);
     units.sort((a,b) => a[1].variants[0].otr - b[1].variants[0].otr);
     units.forEach(([id,u]) => {
-      const discFor = v => net(v.discGross != null ? v.discGross : u.baseDiscGross);
+      const uExp = !!u.discUntil && (new Date() > new Date(u.discUntil + "T23:59:59"));
+      const discFor = v => net(v.discGross != null
+        ? ((uExp && v.discAfter != null) ? v.discAfter : v.discGross)
+        : ((uExp && u.baseDiscAfter != null) ? u.baseDiscAfter : u.baseDiscGross));
       const segMax = Math.max(0, ...Object.values(u.segDiscGross || {}).map(net));
       const maxDisc = Math.max(...u.variants.map(discFor), segMax);
       const cheapest = u.variants.reduce((a,v) => (v.otr - discFor(v) < a.otr - discFor(a) ? v : a));
@@ -144,14 +150,17 @@
       a.className = "unit rv" + (maxDisc > 0 ? " promo" : "");
       a.style.animationDelay = Math.min(0.25 + idx * 0.04, 0.7) + "s"; idx++;
       a.href = id + "/" + qs;
+      const thumbSrc = u.photo || ((u.colors || []).find(c => c.img) || {}).img || "";
+      const thumb = thumbSrc ? '<img class="u-thumb" src="' + thumbSrc + '" alt="" loading="lazy" onerror="this.remove()">' : '';
       a.innerHTML =
+        '<div style="display:flex;gap:12px;align-items:flex-start">' + thumb + '<div class="u-main">' +
         '<div class="u-top"><div><div class="u-name">' + u.name + '</div>' +
         '<div class="u-variants">' + u.variants.length + ' varian</div></div>' +
         (maxDisc > 0 ? '<div class="u-badge">Hemat s.d. ' + rupiah(maxDisc) + '</div>' : '') + '</div>' +
         '<div class="u-price-row"><span class="u-price-label">Mulai dari</span>' +
         '<span class="u-price">' + rupiah(priceNow) + '</span>' +
         (hasCut ? '<span class="u-price-old">' + rupiah(cheapest.otr) + '</span>' : '') + '</div>' +
-        '<div class="u-cta">&rsaquo;</div>';
+        '</div></div><div class="u-cta">&rsaquo;</div>';
       cat.appendChild(a);
     });
   });
