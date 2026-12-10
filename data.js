@@ -4,7 +4,7 @@
    Setelah edit: upload ulang folder deploy ke Netlify. */
 window.KECAK_DATA = {
   "dealer": "Kecak Motor",
-  "waNumber": "6287855909295",
+  "waNumber": "6281935589968",
   "lastUpdated": "2026-12-01",
   "periodStart": "2026-12-01",
   "periodEnd": "2026-12-31",
