@@ -3,167 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Promo Bulan Ini | Kecak Motor</title>
+<title>Harga &amp; Promo | Kecak Motor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,900;1,900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,900;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --red:#E4002B; --red-deep:#B00021; --ink:#131317; --ink-2:#1d1d24; --ink-3:#2a2a33;
-    --paper:#f7f5f0; --grey:#9b9ba6; --green:#2fd482; --amber:#f79009;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html { scroll-behavior:smooth; }
-  body {
-    font-family:'Plus Jakarta Sans',sans-serif; background:var(--ink); color:var(--paper); min-height:100vh;
-    padding-bottom:40px;
-    background-image:
-      radial-gradient(ellipse 90% 38% at 50% -6%, rgba(228,0,43,.32), transparent 62%),
-      repeating-linear-gradient(115deg, transparent 0 52px, rgba(255,255,255,.013) 52px 53px);
-  }
-  .wrap { max-width:480px; margin:0 auto; padding:24px 16px 0; }
+  :root{--red:#D81233;--red-deep:#A50E27;--ink:#17171b;--ink-2:#45454f;--grey:#7b7b87;
+        --line:#e5e3df;--bg:#f6f5f2;--card:#ffffff;--green:#0b7a45;--amber:#9a5b00;}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);
+    min-height:100vh;padding-bottom:36px;
+    background-image:radial-gradient(ellipse 90% 30% at 50% -6%,rgba(216,18,51,.1),transparent 60%);}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 16px 0;}
 
-  header { display:flex; align-items:center; justify-content:space-between; }
-  .brand { font-family:'Archivo',sans-serif; font-weight:900; font-size:19px; text-transform:uppercase; letter-spacing:.04em; }
-  .brand em { color:var(--red); font-style:normal; }
-  .countdown { font-size:11px; font-weight:700; color:var(--amber); text-align:right; line-height:1.4; }
+  header{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .brand{display:flex;align-items:center;gap:9px;font-family:'Archivo',sans-serif;font-weight:900;
+    font-size:18px;letter-spacing:.03em;text-transform:uppercase;}
+  .brand em{color:var(--red);font-style:normal;}
+  .brand img{height:32px;width:auto;}
+  .cd{font-size:10.5px;font-weight:700;color:var(--amber);text-align:right;line-height:1.4;}
 
-  .hero { margin:22px 0 4px; }
-  .month-tag {
-    display:inline-block; background:var(--red); color:#fff; font-family:'Archivo',sans-serif;
-    font-weight:700; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
-    padding:5px 12px; border-radius:4px; transform:rotate(-1.5deg);
-  }
-  h1 { font-family:'Archivo',sans-serif; font-weight:900; font-style:italic; text-transform:uppercase;
-    font-size:clamp(34px,10vw,44px); line-height:.95; margin:12px 0 6px; }
-  .sub { color:var(--grey); font-size:13px; }
+  .hero{margin:20px 0 4px;}
+  .tag{display:inline-block;background:var(--red);color:#fff;font-family:'Archivo',sans-serif;
+    font-weight:700;font-size:11px;letter-spacing:.13em;text-transform:uppercase;padding:5px 11px;border-radius:5px;}
+  h1{font-family:'Archivo',sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;
+    font-size:clamp(30px,9vw,40px);line-height:.96;margin:11px 0 6px;}
+  .sub{color:var(--ink-2);font-size:12.5px;line-height:1.5;}
 
-  /* sticky category pills */
-  .pills {
-    position:sticky; top:0; z-index:30; display:flex; gap:8px; overflow-x:auto;
-    padding:12px 16px; margin:14px -16px 4px;
-    background:linear-gradient(rgba(19,19,23,.97), rgba(19,19,23,.92));
-    backdrop-filter:blur(8px); scrollbar-width:none;
-  }
-  .pills::-webkit-scrollbar { display:none; }
-  .pill {
-    flex:0 0 auto; padding:8px 15px; border-radius:999px; font-size:12.5px; font-weight:700;
-    color:var(--grey); background:var(--ink-2); border:1.5px solid rgba(255,255,255,.1); text-decoration:none;
-  }
-  .pill:active, .pill.hot { color:#fff; border-color:var(--red); background:rgba(228,0,43,.18); }
+  .search{position:relative;margin-top:15px;}
+  .search input{width:100%;background:var(--card);border:1.5px solid var(--line);
+    border-radius:12px;padding:12px 14px 12px 40px;color:var(--ink);font-family:inherit;
+    font-size:14px;outline:none;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+  .search input:focus{border-color:var(--red);}
+  .search input::placeholder{color:#a3a2ab;}
+  .search .ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#a3a2ab;}
 
-  .cat { font-family:'Archivo',sans-serif; font-weight:900; text-transform:uppercase; font-size:14px;
-    letter-spacing:.06em; margin:26px 0 12px; display:flex; align-items:center; gap:10px; scroll-margin-top:64px; }
-  .cat::after { content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(255,255,255,.18), transparent); }
+  .pills{position:sticky;top:0;z-index:30;display:flex;gap:7px;overflow-x:auto;
+    padding:12px 16px;margin:12px -16px 2px;background:linear-gradient(rgba(246,245,242,.98),rgba(246,245,242,.88));
+    backdrop-filter:blur(9px);scrollbar-width:none;}
+  .pills::-webkit-scrollbar{display:none;}
+  .pill{flex:0 0 auto;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;
+    color:var(--ink-2);background:var(--card);border:1.5px solid var(--line);
+    text-decoration:none;cursor:pointer;font-family:inherit;}
+  .pill.active{color:#fff;border-color:var(--red);background:var(--red);}
 
-  a.unit {
-    display:block; background:var(--ink-2); border:1px solid rgba(255,255,255,.09);
-    border-radius:16px; padding:16px; margin-bottom:12px; text-decoration:none; color:var(--paper);
-    position:relative; overflow:hidden; transition:border-color .15s, transform .1s;
-  }
-  a.unit:active { border-color:var(--red); transform:scale(.985); }
-  a.unit.promo::before {
-    content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
-    background:linear-gradient(var(--red), var(--red-deep));
-  }
-  .u-thumb { width:84px; height:63px; flex:0 0 auto; border-radius:9px; object-fit:cover;
-    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); }
-  .u-main { flex:1; min-width:0; }
-  .u-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
-  .u-name { font-weight:800; font-size:16px; line-height:1.2; }
-  .u-variants { font-size:11px; color:var(--grey); margin-top:3px; }
-  .u-badge {
-    flex:0 0 auto; background:rgba(47,212,130,.14); color:var(--green);
-    font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:7px; white-space:nowrap;
-  }
-  .u-price-row { display:flex; align-items:baseline; gap:10px; margin-top:12px; flex-wrap:wrap; }
-  .u-price-label { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--grey); width:100%; }
-  .u-price { font-family:'Archivo',sans-serif; font-weight:900; font-size:clamp(24px,6.8vw,28px); color:#fff; line-height:1; }
-  .u-price-old { font-size:13px; color:var(--grey); text-decoration:line-through; font-weight:600; }
-  .u-cta { position:absolute; right:14px; bottom:14px; color:var(--red); font-size:24px; font-weight:900; font-family:'Archivo',sans-serif; }
+  .cat{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:13px;
+    letter-spacing:.07em;margin:22px 0 11px;display:flex;align-items:center;gap:10px;scroll-margin-top:62px;}
+  .cat::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
 
-  footer { margin-top:34px; text-align:center; font-size:10.5px; color:#55555f; line-height:1.6; }
-
-  .rv { opacity:0; transform:translateY(12px); animation:rv .5s cubic-bezier(.2,.7,.3,1) forwards; }
-  @keyframes rv { to { opacity:1; transform:none; } }
+  a.unit{display:flex;gap:12px;align-items:stretch;background:var(--card);
+    border:1px solid var(--line);border-radius:15px;padding:11px;margin-bottom:11px;
+    text-decoration:none;color:var(--ink);position:relative;overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);transition:border-color .15s,transform .1s;}
+  a.unit:active{border-color:var(--red);transform:scale(.987);}
+  a.unit.promo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(var(--red),var(--red-deep));}
+  .thumb{width:104px;height:84px;flex:0 0 auto;border-radius:10px;background:#faf9f7;
+    object-fit:contain;padding:4px;}
+  .thumb.ph{background:#f0efec;border:1px solid var(--line);}
+  .info{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .nm{font-weight:800;font-size:15px;line-height:1.2;padding-right:78px;}
+  .meta{font-size:10.5px;color:var(--grey);margin-top:3px;}
+  .dots{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;}
+  .dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.18);}
+  .dot.dual{background-image:linear-gradient(135deg,var(--c1) 0 50%,var(--c2) 50% 100%);}
+  .dot.more{width:auto;height:auto;border:none;font-size:9.5px;color:var(--grey);font-weight:700;line-height:11px;}
+  .pr{margin-top:auto;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding-top:7px;}
+  .pr .lbl{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);width:100%;}
+  .pr .now{font-family:'Archivo',sans-serif;font-weight:900;font-size:19px;color:var(--red-deep);line-height:1;}
+  .pr .was{font-size:11px;color:var(--grey);text-decoration:line-through;font-weight:600;}
+  .badge{position:absolute;right:0;top:11px;background:var(--red);color:#fff;
+    font-family:'Archivo',sans-serif;font-size:11.5px;font-weight:900;letter-spacing:.02em;
+    padding:5px 10px;border-radius:7px 0 0 7px;white-space:nowrap;text-align:right;
+    box-shadow:0 2px 7px rgba(216,18,51,.3);}
+  .badge small{display:block;font-size:8px;font-weight:700;letter-spacing:.1em;opacity:.92;}
+  .empty{text-align:center;color:var(--grey);font-size:13px;padding:30px 10px;}
+  footer{margin-top:28px;text-align:center;font-size:10px;color:var(--grey);line-height:1.6;}
+  .rv{opacity:0;transform:translateY(10px);animation:rv .45s cubic-bezier(.2,.7,.3,1) forwards;}
+  @keyframes rv{to{opacity:1;transform:none;}}
+  /* bila HP mengaktifkan "kurangi animasi", konten tetap terlihat */
+  .loc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:26px;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .loc .h{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:11px;
+    letter-spacing:.11em;color:var(--grey);margin-bottom:9px;}
+  .loc .nm{font-size:14px;font-weight:800;}
+  .loc .ad{font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.5;}
+  .loc .hr{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);}
+  .loc .hr .r{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:3px 0;}
+  .loc .hr .r .d{color:var(--ink-2);font-weight:600;}
+  .loc .hr .r .h2{font-weight:700;white-space:nowrap;}
+  .loc .nt{font-size:11.5px;color:var(--amber);font-weight:700;margin-top:9px;}
+  .loc .mp{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:12px;padding:12px;
+    border:1.5px solid var(--line);border-radius:11px;text-decoration:none;color:var(--ink);font-weight:800;font-size:13px;}
+  .loc .mp svg{width:15px;height:15px;color:var(--red);}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .rv{opacity:1!important;transform:none!important;animation:none!important;}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="rv">
-    <div class="brand" style="display:flex;align-items:center;gap:9px;"><img src="logo-icon.png" alt="Kecak Motor" style="height:34px;width:auto;"><span>Kecak <em>Motor</em></span></div>
-    <div class="countdown" id="countdown"></div>
+    <div class="brand"><img src="logo-icon-light.png" alt="Kecak Motor"><span>Kecak <em>Motor</em></span></div>
+    <div class="cd" id="cd"></div>
   </header>
   <div class="hero">
-    <span class="month-tag rv" style="animation-delay:.05s" id="monthTag"></span>
-    <h1 class="rv" style="animation-delay:.1s">Harga &amp; Promo<br><span id="h1month"></span></h1>
-    <div class="sub rv" style="animation-delay:.15s">Harga OTR Bali resmi setelah diskon. Klik unit untuk detail &amp; simulasi kredit.</div>
+    <span class="tag rv" style="animation-delay:.05s" id="tag"></span>
+    <h1 class="rv" style="animation-delay:.1s">Harga &amp; Promo<br><span id="mn"></span></h1>
+    <div class="sub rv" style="animation-delay:.15s">Harga OTR Bali setelah diskon. Ketuk unit untuk lihat warna, tipe &amp; simulasi kredit.<br>
+      <span style="color:#7c7c86">Harga tidak mengikat, dapat berubah sewaktu-waktu.</span></div>
+    <div class="search rv" style="animation-delay:.2s">
+      <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+      <input id="q" type="search" placeholder="Cari motor... (BeAT, PCX, listrik)" autocomplete="off">
+    </div>
   </div>
-  <nav class="pills rv" style="animation-delay:.2s" id="pills"></nav>
-  <div id="catalog"></div>
-  <footer>Halaman promo resmi Kecak Motor - harga dapat berubah sesuai SK &amp; program bulan berjalan.<br>Hadiah &amp; bonus berlaku selama persediaan masih ada.</footer>
+  <nav class="pills rv" style="animation-delay:.25s" id="pills"></nav>
+  <div id="cat"></div>
+  <div class="loc" id="locBox" style="display:none"></div>
+  <footer>Halaman promo resmi Kecak Motor<br>
+    <b>Harga &amp; promo tidak mengikat dan dapat berubah sewaktu-waktu tanpa pemberitahuan.</b><br>
+    Hadiah &amp; bonus berlaku selama persediaan masih ada.</footer>
 </div>
 <script src="data.js"></script>
 <script>
+/* buka langsung dari komputer (file://) butuh nama berkas; di web cukup foldernya */
+var IDX = location.protocol === "file:" ? "index.html" : "";
+/* lokasi & jam buka - hanya tampil kalau "showroom.address" di data.js terisi */
 (function(){
-  const D = window.KECAK_DATA;
-  const rupiah = n => "Rp " + Math.round(n).toLocaleString("id-ID");
-  const net = g => Math.round(g / (1 + D.ppnRate));
-  const qs = location.search || "";
+  var S=(window.KECAK_DATA&&window.KECAK_DATA.showroom)||{};
+  if(!S.address) return;
+  var hrs=(S.hours||[]).filter(function(x){return x&&x.d&&x.h;});
+  var s='<div class="h">Lokasi &amp; jam buka</div>';
+  if(S.name) s+='<div class="nm">'+S.name+'</div>';
+  s+='<div class="ad">'+S.address+'</div>';
+  if(hrs.length) s+='<div class="hr">'+hrs.map(function(x){
+    return '<div class="r"><span class="d">'+x.d+'</span><span class="h2">'+x.h+'</span></div>';}).join('')+'</div>';
+  if(S.note) s+='<div class="nt">'+S.note+'</div>';
+  if(S.mapUrl) s+='<a class="mp" href="'+S.mapUrl+'" target="_blank" rel="noopener">'
+    +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'
+    +'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1116 0z"/><circle cx="12" cy="10" r="2.6"/></svg>Buka di Google Maps</a>';
+  var b=document.getElementById("locBox"); b.innerHTML=s; b.style.display="";
+})();
 
-  document.getElementById("monthTag").textContent = "Promo " + D.monthLabel;
-  document.getElementById("h1month").textContent = D.monthLabel;
-  document.title = "Harga & Promo " + D.monthLabel + " | " + D.dealer;
-  const dl = Math.ceil((new Date(D.periodEnd + "T23:59:59") - new Date()) / 86400000);
-  const cd = document.getElementById("countdown");
-  if (dl > 7) cd.textContent = "Berlaku s.d. " + parseInt(D.periodEnd.split("-")[2],10) + " " + D.monthLabel;
-  else if (dl > 0) cd.textContent = "Berakhir " + dl + " hari lagi!";
+(function(){
+  const D=window.KECAK_DATA;
+  const rupiah=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+  const net=g=>Math.round(g/(1+D.ppnRate));
+  const qs=location.search||"";
+  const $=id=>document.getElementById(id);
 
-  const order = ["matic","cub","sport","ev","premium"].filter(c => D.categories[c] && Object.values(D.units).some(u => u.category === c));
-  const pills = document.getElementById("pills");
-  order.forEach(c => {
-    const a = document.createElement("a");
-    a.className = "pill"; a.href = "#cat-" + c; a.textContent = D.categories[c];
-    pills.appendChild(a);
-  });
+  $("tag").textContent="Promo "+D.monthLabel;
+  $("mn").textContent=D.monthLabel;
+  document.title="Harga & Promo "+D.monthLabel+" | "+D.dealer;
+  const endDay=parseInt(D.periodEnd.split("-")[2],10);
+  const dl=Math.ceil((new Date(D.periodEnd+"T23:59:59")-new Date())/86400000);
+  $("cd").textContent = dl>7 ? "Berlaku s.d. "+endDay+" "+D.monthLabel : (dl>0 ? "Berakhir "+dl+" hari lagi!" : "");
 
-  const cat = document.getElementById("catalog");
-  let idx = 0;
-  order.forEach(c => {
-    const units = Object.entries(D.units).filter(([id,u]) => u.category === c);
-    if (!units.length) return;
-    const h = document.createElement("div");
-    h.className = "cat"; h.id = "cat-" + c; h.textContent = D.categories[c];
-    cat.appendChild(h);
-    units.sort((a,b) => a[1].variants[0].otr - b[1].variants[0].otr);
-    units.forEach(([id,u]) => {
-      const uExp = !!u.discUntil && (new Date() > new Date(u.discUntil + "T23:59:59"));
-      const discFor = v => net(v.discGross != null
-        ? ((uExp && v.discAfter != null) ? v.discAfter : v.discGross)
-        : ((uExp && u.baseDiscAfter != null) ? u.baseDiscAfter : u.baseDiscGross));
-      const segMax = Math.max(0, ...Object.values(u.segDiscGross || {}).map(net));
-      const maxDisc = Math.max(...u.variants.map(discFor), segMax);
-      const cheapest = u.variants.reduce((a,v) => (v.otr - discFor(v) < a.otr - discFor(a) ? v : a));
-      const priceNow = cheapest.otr - discFor(cheapest);
-      const hasCut = discFor(cheapest) > 0;
+  const order=["matic","cub","sport","ev","premium"].filter(c=>D.categories[c]&&Object.values(D.units).some(u=>u.category===c));
+  let active="all", query="";
 
-      const a = document.createElement("a");
-      a.className = "unit rv" + (maxDisc > 0 ? " promo" : "");
-      a.style.animationDelay = Math.min(0.25 + idx * 0.04, 0.7) + "s"; idx++;
-      a.href = id + "/" + qs;
-      const thumbSrc = u.photo || ((u.colors || []).find(c => c.img) || {}).img || "";
-      const thumb = thumbSrc ? '<img class="u-thumb" src="' + thumbSrc + '" alt="" loading="lazy" onerror="this.remove()">' : '';
-      a.innerHTML =
-        '<div style="display:flex;gap:12px;align-items:flex-start">' + thumb + '<div class="u-main">' +
-        '<div class="u-top"><div><div class="u-name">' + u.name + '</div>' +
-        '<div class="u-variants">' + u.variants.length + ' varian</div></div>' +
-        (maxDisc > 0 ? '<div class="u-badge">Hemat s.d. ' + rupiah(maxDisc) + '</div>' : '') + '</div>' +
-        '<div class="u-price-row"><span class="u-price-label">Mulai dari</span>' +
-        '<span class="u-price">' + rupiah(priceNow) + '</span>' +
-        (hasCut ? '<span class="u-price-old">' + rupiah(cheapest.otr) + '</span>' : '') + '</div>' +
-        '</div></div><div class="u-cta">&rsaquo;</div>';
-      cat.appendChild(a);
+  const pills=$("pills");
+  const mk=(id,label)=>{const b=document.createElement("button");b.className="pill"+(id===active?" active":"");
+    b.textContent=label;b.onclick=()=>{active=id;query="";$("q").value="";draw();
+      [...pills.children].forEach(x=>x.classList.toggle("active",x===b));
+      if(id!=="all"){const el=document.getElementById("cat-"+id); if(el) el.scrollIntoView({behavior:"smooth",block:"start"});}
+      else window.scrollTo({top:0,behavior:"smooth"});};
+    return b;};
+  pills.appendChild(mk("all","Semua"));
+  order.forEach(c=>pills.appendChild(mk(c,D.categories[c])));
+
+  function priceOf(u){
+    const exp=!!u.discUntil&&(new Date()>new Date(u.discUntil+"T23:59:59"));
+    const disc=v=>net(v.discGross!=null?((exp&&v.discAfter!=null)?v.discAfter:v.discGross)
+                                       :((exp&&u.baseDiscAfter!=null)?u.baseDiscAfter:u.baseDiscGross));
+    const segMax=Math.max(0,...Object.values(u.segDiscGross||{}).map(net));
+    const best=u.variants.reduce((a,v)=>(v.otr-disc(v)<a.otr-disc(a)?v:a));
+    return {now:best.otr-disc(best), was:best.otr, cut:disc(best),
+            max:Math.max(...u.variants.map(disc),segMax)};
+  }
+
+  function draw(){
+    const cat=$("cat"); cat.innerHTML="";
+    const q=query.trim().toLowerCase();
+    let shown=0, idx=0;
+    order.forEach(c=>{
+      if(active!=="all"&&active!==c&&!q) return;
+      let units=Object.entries(D.units).filter(([id,u])=>u.category===c);
+      if(q) units=units.filter(([id,u])=>
+        u.name.toLowerCase().includes(q)||D.categories[u.category].toLowerCase().includes(q)||
+        (u.colors||[]).some(x=>x.name.toLowerCase().includes(q))||
+        u.variants.some(v=>v.label.toLowerCase().includes(q)));
+      if(!units.length) return;
+      const h=document.createElement("div"); h.className="cat"; h.id="cat-"+c; h.textContent=D.categories[c];
+      cat.appendChild(h);
+      units.sort((a,b)=>priceOf(a[1]).now-priceOf(b[1]).now);
+      units.forEach(([id,u])=>{
+        shown++;
+        const p=priceOf(u);
+        const cols=u.colors||[];
+        const thumbSrc=(cols.find(x=>x.img)||{}).img||u.photo||"";
+        const a=document.createElement("a");
+        a.className="unit rv"+(p.max>0?" promo":"");
+        a.style.animationDelay=Math.min(.28+idx*.035,.7)+"s"; idx++;
+        a.href=id+"/"+IDX+qs;
+        const thumb=thumbSrc
+          ? '<img class="thumb" src="'+thumbSrc.replace(/\.jpg$/,"-t.jpg")+'" alt="" loading="lazy" onerror="this.classList.add(\'ph\');this.removeAttribute(\'src\')">'
+          : '<div class="thumb ph"></div>';
+        const dots=cols.slice(0,6).map(x=>x.hex2
+            ? '<span class="dot dual" style="--c1:'+x.hex+';--c2:'+x.hex2+'" title="'+x.name+'"></span>'
+            : '<span class="dot" style="background:'+x.hex+'" title="'+x.name+'"></span>').join("")
+          +(cols.length>6?'<span class="dot more">+'+(cols.length-6)+'</span>':"");
+        a.innerHTML=thumb+'<div class="info"><div class="nm">'+u.name+'</div>'+
+          '<div class="meta">'+u.variants.length+' tipe'+(cols.length?' &middot; '+cols.length+' warna':'')+'</div>'+
+          (cols.length?'<div class="dots">'+dots+'</div>':'')+
+          '<div class="pr"><span class="lbl">Mulai dari</span><span class="now">'+rupiah(p.now)+'</span>'+
+          (p.cut>0?'<span class="was">'+rupiah(p.was)+'</span>':'')+'</div></div>'+
+          (p.max>0?'<span class="badge"><small>Hemat s.d.</small>'+rupiah(p.max)+'</span>':'');
+        cat.appendChild(a);
+      });
     });
-  });
+    if(!shown) cat.innerHTML='<div class="empty">Tidak ada unit yang cocok.<br>Coba kata lain, atau ketuk "Semua".</div>';
+  }
+  $("q").addEventListener("input",e=>{query=e.target.value; if(query) active="all";
+    [...pills.children].forEach((x,i)=>x.classList.toggle("active",i===0&&!!query?false:x.classList.contains("active")));
+    draw();});
+  draw();
 })();
 </script>
 </body>
