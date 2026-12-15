@@ -18,8 +18,14 @@ window.KECAK_DATA = {
     "address": "Jl. Raya Padang Luwih No. 166, Dalung, Kuta Utara, Badung, Bali",
     "mapUrl": "https://maps.google.com/?cid=3157313993460325647",
     "hours": [
-      { "d": "Senin - Sabtu", "h": "08.00 - 18.00" },
-      { "d": "Minggu", "h": "09.00 - 14.00" }
+      {
+        "d": "Senin - Sabtu",
+        "h": "08.00 - 18.00"
+      },
+      {
+        "d": "Minggu",
+        "h": "09.00 - 14.00"
+      }
     ],
     "note": ""
   },
@@ -156,23 +162,23 @@ window.KECAK_DATA = {
           "id": "mk2",
           "label": "CBS ISS Deluxe",
           "otr": 21380000,
-          "discGross": 555000
+          "discGross": 777000
         },
         {
           "id": "ml2",
           "label": "DLX Smart Key",
           "otr": 21990000,
-          "discGross": 555000
+          "discGross": 777000
         }
       ],
       "baseDiscGross": 222000,
-      "baseNote": "Program Disc Beat Sporty",
+      "baseNote": "Program Disc Beat Sporty (AHM) - tipe Deluxe digabung Sales Disc Deluxe",
       "creditOnly": false,
       "segDiscGross": {
-        "hotel": 555000,
-        "villa": 555000,
-        "kmp": 555000,
-        "sppg": 555000
+        "hotel": 777000,
+        "villa": 777000,
+        "kmp": 777000,
+        "sppg": 777000
       },
       "gifts": [
         {
@@ -634,60 +640,6 @@ window.KECAK_DATA = {
       ],
       "photo": "img/vario-125/advance-blue.jpg"
     },
-    "vario-160": {
-      "name": "Honda Vario 160",
-      "category": "matic",
-      "variants": [
-        {
-          "id": "lv1a",
-          "label": "CBS · LV1A",
-          "otr": 29960000
-        },
-        {
-          "id": "lv1b",
-          "label": "CBS · Spion · LV1B",
-          "otr": 30010000
-        },
-        {
-          "id": "lvea",
-          "label": "CBS · LVEA",
-          "otr": 30210000
-        },
-        {
-          "id": "lveb",
-          "label": "CBS · Spion · LVEB",
-          "otr": 30260000
-        },
-        {
-          "id": "lw1a",
-          "label": "ABS",
-          "otr": 32990000
-        },
-        {
-          "id": "lw1b",
-          "label": "ABS · Spion",
-          "otr": 33040000
-        }
-      ],
-      "baseDiscGross": 555000,
-      "baseNote": "Program Disc Vario 160",
-      "creditOnly": false,
-      "segDiscGross": {},
-      "gifts": [
-        {
-          "label": "Jaket #cari_aman",
-          "value": 150000,
-          "stock": true,
-          "desc": "Selama persediaan masih ada"
-        },
-        {
-          "label": "Safety Tools",
-          "value": 270000,
-          "stock": true,
-          "desc": "Selama persediaan masih ada"
-        }
-      ]
-    },
     "vario-evo-160": {
       "name": "Honda Vario EVO 160",
       "category": "matic",
@@ -709,7 +661,7 @@ window.KECAK_DATA = {
         }
       ],
       "baseDiscGross": 555000,
-      "baseNote": "Program Disc Vario 160",
+      "baseNote": "Program Disc Vario EVO 160",
       "creditOnly": false,
       "segDiscGross": {},
       "gifts": [
@@ -922,16 +874,16 @@ window.KECAK_DATA = {
           "otr": 43220000
         }
       ],
-      "baseDiscGross": 3330000,
-      "baseNote": "Super Deals PCX 160",
+      "baseDiscGross": 3996000,
+      "baseNote": "Super Deals PCX + Program Disc PCX 160 (AHM) - digabung",
       "creditOnly": false,
       "segDiscGross": {
-        "hotel": 4440000,
-        "villa": 4440000,
-        "kmp": 4440000,
-        "sppg": 4440000,
-        "tradein": 3330000,
-        "payday": 4440000
+        "hotel": 5106000,
+        "villa": 5106000,
+        "kmp": 5106000,
+        "sppg": 5106000,
+        "tradein": 3996000,
+        "payday": 5106000
       },
       "gifts": [
         {
